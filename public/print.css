@@ -1,0 +1,85 @@
+/* Feuille d'impression : un CV propre en PDF, avec les adresses écrites.
+   Chargée seulement à l'impression (media="print"). */
+html {
+  background: #ffffff;
+}
+
+body {
+  color: #000000;
+}
+
+body::before,
+body::after,
+.barre,
+.trou,
+.pied {
+  display: none;
+}
+
+:root {
+  --texte: #000000;
+  --secondaire: #333333;
+  --braise: #000000;
+  --ambre: #333333;
+  --trait: #bbbbbb;
+}
+
+.hero {
+  min-height: 0;
+  padding: 1rem 0;
+}
+
+h1 {
+  font-size: 3rem;
+}
+
+.mot {
+  display: inline;
+  padding: 0;
+}
+
+.lettre {
+  animation: none;
+}
+
+.bloc {
+  padding: 1.5rem 0;
+}
+
+.bloc h2 {
+  font-size: 2rem;
+}
+
+.bloc h2,
+.rang {
+  animation: none;
+  opacity: 1;
+}
+
+.reseaux {
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.reseaux a {
+  display: inline;
+  width: auto;
+  height: auto;
+  border: 0;
+  color: #000000;
+}
+
+.reseaux svg {
+  display: none;
+}
+
+.lib {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+}
+
+.reseaux a[href^="http"]::after {
+  content: " : " attr(href);
+}
