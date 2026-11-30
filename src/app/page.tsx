@@ -162,6 +162,12 @@ export default function Home() {
           </p>
         </div>
       </footer>
+
+      <script
+        src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/mesure.js`}
+        defer
+        data-garder=""
+      />
     </>
   );
 }

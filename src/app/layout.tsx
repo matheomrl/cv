@@ -15,6 +15,13 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="fr">
+      <head>
+        <link
+          rel="stylesheet"
+          href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/print.css`}
+          media="print"
+        />
+      </head>
       <body>{children}</body>
     </html>
   );
