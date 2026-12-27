@@ -15,7 +15,6 @@ export default function SocialLinks({ contacts }: { contacts: Contact[] }) {
               {...(externe ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             >
               <Icon name={c.type} />
-              <span className="lib">{c.label}</span>
             </a>
           </li>
         );

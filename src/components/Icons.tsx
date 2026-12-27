@@ -31,10 +31,7 @@ export default function Icon({ name }: { name: ContactType }) {
       strokeLinejoin="round"
     >
       {name === "mail" ? (
-        <>
-          <rect x="3" y="5" width="18" height="14" rx="2" />
-          <path d="m3.5 6.5 8.5 6.5 8.5-6.5" />
-        </>
+        <path d="M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm-1.5 2 8.5 6.5L20.5 7" />
       ) : (
         <>
           <circle cx="12" cy="12" r="9" />

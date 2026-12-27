@@ -42,31 +42,24 @@ function Nom({ nom }: { nom: string }) {
   );
 }
 
+// Le DOM est volontairement léger (EcoIndex compte chaque élément) :
+// pas de div ni de liste inutile, les décors sont des pseudo-éléments CSS.
 export default function Home() {
   return (
     <>
       <header className="barre">
         <nav aria-label="Sections du CV">
-          <ul>
-            {sections.map((s) => (
-              <li key={s.id}>
-                <a href={`#${s.id}`}>{s.label}</a>
-              </li>
-            ))}
-          </ul>
+          {sections.map((s) => (
+            <a key={s.id} href={`#${s.id}`}>
+              {s.label}
+            </a>
+          ))}
         </nav>
       </header>
 
       <main id="haut">
         <section className="hero" aria-labelledby="nom">
-          <div className="trou" aria-hidden="true">
-            <div className="trou-in">
-              <span className="lueur" />
-              <span className="anneau" />
-              <span className="photon" />
-              <span className="horizon" />
-            </div>
-          </div>
+          <div className="trou" aria-hidden="true" />
 
           <div className="conteneur hero-in">
             <Nom nom={profil.nom} />
@@ -85,11 +78,9 @@ export default function Home() {
             {experiences.map((exp) => (
               <li className="rang" key={`${exp.company}-${exp.period}`}>
                 <p className="cote">{exp.period}</p>
-                <div>
-                  <h3>{exp.role}</h3>
-                  <p className="lieu">{exp.company}</p>
-                  <p>{exp.description}</p>
-                </div>
+                <h3>{exp.role}</h3>
+                <p className="lieu">{exp.company}</p>
+                <p>{exp.description}</p>
               </li>
             ))}
           </ol>
@@ -100,10 +91,8 @@ export default function Home() {
             {formations.map((f) => (
               <li className="rang" key={`${f.title}-${f.period}`}>
                 <p className="cote">{f.period}</p>
-                <div>
-                  <h3>{f.title}</h3>
-                  <p className="lieu">{f.school}</p>
-                </div>
+                <h3>{f.title}</h3>
+                <p className="lieu">{f.school}</p>
               </li>
             ))}
           </ol>
@@ -114,10 +103,8 @@ export default function Home() {
             {projets.map((p) => (
               <li className="rang" key={p.name}>
                 <p className="cote">{p.stack}</p>
-                <div>
-                  <h3>{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h3>
-                  <p>{p.description}</p>
-                </div>
+                <h3>{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h3>
+                <p>{p.description}</p>
               </li>
             ))}
           </ul>
@@ -131,19 +118,14 @@ export default function Home() {
             {competences.map((c) => (
               <div className="rang" key={c.category}>
                 <h3 className="cote">{c.category}</h3>
-                <ul className="techs">
+                <div className="techs">
                   {c.items.map((t) => (
-                    <li key={t.name}>
-                      <details className="tech">
-                        <summary>
-                          <span className="tech-nom">{t.name}</span>
-                          <span className="tech-bouton" aria-hidden="true" />
-                        </summary>
-                        <p>{t.description}</p>
-                      </details>
-                    </li>
+                    <details className="tech" key={t.name}>
+                      <summary>{t.name}</summary>
+                      {t.description}
+                    </details>
                   ))}
-                </ul>
+                </div>
               </div>
             ))}
           </div>

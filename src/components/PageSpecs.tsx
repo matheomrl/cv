@@ -1,34 +1,21 @@
 // Mesures de la page. Les valeurs sont écrites par public/mesure.js,
-// un petit fichier sans framework chargé en différé.
-
+// un petit fichier sans framework chargé en différé. Peu d'éléments :
+// chaque élément du DOM compte dans le score EcoIndex.
 export default function PageSpecs() {
   return (
     <dl className="specs" aria-label="Mesures de cette page">
-      <div>
-        <dt>Poids transféré</dt>
-        <dd>
-          <output data-mesure="poids" suppressHydrationWarning>
-            ...
-          </output>
-          <span> Ko</span>
-        </dd>
-      </div>
-      <div>
-        <dt>Requêtes</dt>
-        <dd>
-          <output data-mesure="requetes" suppressHydrationWarning>
-            ...
-          </output>
-        </dd>
-      </div>
-      <div>
-        <dt>Fichiers JavaScript</dt>
-        <dd>
-          <output data-mesure="scripts" suppressHydrationWarning>
-            ...
-          </output>
-        </dd>
-      </div>
+      <dt>Poids transféré</dt>
+      <dd data-mesure="poids" suppressHydrationWarning>
+        ...
+      </dd>
+      <dt>Requêtes</dt>
+      <dd data-mesure="requetes" suppressHydrationWarning>
+        ...
+      </dd>
+      <dt>Fichiers JavaScript</dt>
+      <dd data-mesure="scripts" suppressHydrationWarning>
+        ...
+      </dd>
     </dl>
   );
 }

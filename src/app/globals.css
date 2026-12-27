@@ -136,12 +136,6 @@ p {
   border: 1px solid var(--trait);
   border-radius: 999px;
   background: rgb(10 11 16 / 0.9);
-}
-
-.barre ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
   display: flex;
 }
 
@@ -238,38 +232,17 @@ h1 {
   font-size: 1.1875rem;
 }
 
-/* Trou noir : un anneau lumineux autour d'un disque noir */
+/* Trou noir : un seul élément. Sa lueur est son fond, l'anneau est ::before,
+   l'horizon noir et son cercle de lumière sont ::after. */
 .trou {
+  --w: clamp(16rem, 44vw, 40rem);
   position: absolute;
   z-index: -1;
-  top: 4.5rem;
-  right: 4vw;
-  width: clamp(16rem, 44vw, 40rem);
+  top: calc(4.5rem - var(--w) * 0.28);
+  right: calc(4vw - var(--w) * 0.28);
+  width: calc(var(--w) * 1.5625);
   aspect-ratio: 1;
   pointer-events: none;
-}
-
-/* Sur écran étroit, le trou est centré pour que sa lueur reste entière */
-@media (max-width: 48rem) {
-  .trou {
-    left: 0;
-    right: 0;
-    margin-inline: auto;
-  }
-}
-
-.trou-in {
-  position: absolute;
-  inset: 0;
-}
-
-.trou-in > span {
-  position: absolute;
-  border-radius: 50%;
-}
-
-.lueur {
-  inset: -28%;
   background: radial-gradient(
     circle closest-side,
     rgb(255 130 30 / 0.34),
@@ -278,8 +251,15 @@ h1 {
   );
 }
 
-.anneau {
-  inset: 0;
+.trou::before,
+.trou::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+
+.trou::before {
+  inset: 18%;
   background: conic-gradient(
     from 200deg,
     #fff3d6,
@@ -304,17 +284,21 @@ h1 {
   );
 }
 
-.photon {
-  inset: 25%;
-  border: 2px solid rgb(255 226 170 / 0.85);
+.trou::after {
+  inset: 35%;
+  background: #000;
   box-shadow:
-    0 0 1.4rem rgb(255 150 40 / 0.75),
-    inset 0 0 1rem rgb(255 150 40 / 0.5);
+    0 0 0 2px rgb(255 226 170 / 0.85),
+    0 0 1.4rem rgb(255 150 40 / 0.75);
 }
 
-.horizon {
-  inset: 26.5%;
-  background: #000;
+/* Sur écran étroit, le trou est centré pour que sa lueur reste entière */
+@media (max-width: 48rem) {
+  .trou {
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+  }
 }
 
 /* Au défilement, le trou noir s'éloigne et s'efface */
@@ -369,15 +353,6 @@ h1 {
   box-shadow: 0 0 1.5rem rgb(255 138 31 / 0.55);
 }
 
-.lib {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 /* Sections */
 .bloc {
   padding: clamp(4rem, 9vw, 7rem) 0;
@@ -416,6 +391,16 @@ h1 {
   .rang {
     grid-template-columns: var(--cote) 1fr;
     column-gap: 2rem;
+  }
+
+  /* Pas de div d'enveloppe : la cote reste à gauche, le reste à droite */
+  .rang > .cote {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .rang > :not(.cote) {
+    grid-column: 2;
   }
 }
 
@@ -456,34 +441,19 @@ h3 {
   color: inherit;
 }
 
-/* Technologies : chaque bouton ouvre ou ferme sa description */
+/* Technologies : chaque bouton ouvre ou ferme sa description.
+   Un <details> par technologie, sans enveloppe ni span : le bouton + / -
+   est dessiné par le pseudo-élément de <summary>. */
 .techs {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+  color: var(--secondaire);
 }
 
-.techs li + li {
+.tech {
   border-top: 1px solid var(--trait);
 }
 
-/* Sur grand �cran, les technologies se r�partissent sur deux colonnes */
-@media (min-width: 64rem) {
-  .techs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 2.5rem;
-    align-items: start;
-  }
-
-  .techs li,
-  .techs li + li {
-    border-top: 1px solid var(--trait);
-  }
-
-  .tech p {
-    padding-right: 1rem;
-  }
+.tech[open] {
+  padding-bottom: 1.5rem;
 }
 
 .tech summary {
@@ -493,75 +463,56 @@ h3 {
   gap: 1rem;
   min-height: 3.5rem;
   padding: 0.5rem 0;
+  color: var(--texte);
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
   cursor: pointer;
   list-style: none;
+  transition: color 0.2s;
 }
 
 .tech summary::-webkit-details-marker {
   display: none;
 }
 
-.tech-nom {
-  font-size: clamp(1.4rem, 3vw, 1.9rem);
-  letter-spacing: -0.03em;
-  font-weight: 300;
-  transition: color 0.2s;
-}
-
-.tech summary:hover .tech-nom,
-.tech[open] .tech-nom {
-  color: var(--ambre);
-}
-
-.tech-bouton {
-  position: relative;
+.tech summary::after {
+  content: "";
   flex: none;
   width: 2.75rem;
   height: 2.75rem;
   border: 1px solid rgb(241 233 218 / 0.4);
   border-radius: 50%;
-  transition: border-color 0.2s, background-color 0.2s, transform 0.3s;
+  background:
+    linear-gradient(var(--texte), var(--texte)) center / 1rem 1.5px no-repeat,
+    linear-gradient(var(--texte), var(--texte)) center / 1.5px 1rem no-repeat;
+  transition: border-color 0.2s, background-color 0.2s;
 }
 
-.tech-bouton::before,
-.tech-bouton::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 1rem;
-  height: 1.5px;
-  margin: -0.75px 0 0 -0.5rem;
-  background: var(--texte);
-  transition: transform 0.3s, background-color 0.2s;
+.tech summary:hover,
+.tech[open] summary {
+  color: var(--ambre);
 }
 
-.tech-bouton::after {
-  transform: rotate(90deg);
-}
-
-.tech summary:hover .tech-bouton {
+.tech summary:hover::after {
   border-color: var(--braise);
 }
 
-.tech[open] .tech-bouton {
-  background: var(--braise);
+.tech[open] summary::after {
   border-color: var(--braise);
+  background:
+    linear-gradient(var(--vide), var(--vide)) center / 1rem 1.5px no-repeat,
+    var(--braise);
 }
 
-.tech[open] .tech-bouton::before,
-.tech[open] .tech-bouton::after {
-  background: var(--vide);
-}
-
-.tech[open] .tech-bouton::after {
-  transform: rotate(0deg);
-}
-
-.tech p {
-  margin: 0;
-  padding: 0 4rem 1.5rem 0;
-  color: var(--secondaire);
+/* Sur grand écran, les technologies se répartissent sur deux colonnes */
+@media (min-width: 64rem) {
+  .techs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2.5rem;
+    align-items: start;
+  }
 }
 
 @supports (selector(::details-content)) {
@@ -572,6 +523,7 @@ h3 {
   .tech::details-content {
     block-size: 0;
     overflow: clip;
+    padding-right: 4rem;
     transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
   }
 
@@ -614,9 +566,6 @@ h3 {
 
 .specs {
   margin: clamp(2rem, 5vw, 3rem) 0 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-  gap: 2rem;
 }
 
 .specs dt {
@@ -625,7 +574,7 @@ h3 {
 }
 
 .specs dd {
-  margin: 0.25rem 0 0;
+  margin: 0.25rem 0 1.5rem;
   font-family: var(--mono);
   font-size: clamp(2.5rem, 7vw, 4.5rem);
   font-weight: 300;
@@ -634,10 +583,26 @@ h3 {
   color: var(--braise);
 }
 
-.specs dd span {
+.specs dd[data-mesure="poids"]::after {
+  content: " Ko";
   font-size: 0.3em;
   letter-spacing: 0;
   color: var(--secondaire);
+}
+
+/* Trois colonnes sur grand écran : dt et dd se placent deux par deux */
+@media (min-width: 48rem) {
+  .specs {
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(11rem, 1fr);
+    column-gap: 2rem;
+  }
+
+  .specs dd {
+    margin-bottom: 0;
+  }
 }
 
 .note {

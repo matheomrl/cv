@@ -73,13 +73,10 @@ h1 {
   display: none;
 }
 
-.lib {
-  position: static;
-  width: auto;
-  height: auto;
-  clip-path: none;
+.reseaux a::after {
+  content: attr(aria-label);
 }
 
 .reseaux a[href^="http"]::after {
-  content: " : " attr(href);
+  content: attr(aria-label) " : " attr(href);
 }
