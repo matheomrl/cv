@@ -1,8 +1,8 @@
 /*
-  ThÃ¨me espace : un trou noir et son disque d'accrÃ©tion, dessinÃ©s en CSS pur.
-  Police systÃ¨me, aucune image, aucun framework, aucun JavaScript pour les
-  animations. Seuls transform et opacity bougent. Tout s'arrÃªte si le
-  systÃ¨me rÃ©duit les animations.
+  Thème espace : un trou noir et son disque d'accrétion, dessinés en CSS pur.
+  Police système, aucune image, aucun framework, aucun JavaScript pour les
+  animations. Seuls transform et opacity bougent. Tout s'arrête si le
+  système réduit les animations.
 */
 :root {
   color-scheme: dark;
@@ -47,7 +47,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Ã‰toiles : trois motifs de tailles diffÃ©rentes, donc sans rÃ©pÃ©tition visible */
+/* Étoiles : trois motifs de tailles différentes, donc sans répétition visible */
 body::before,
 body::after {
   content: "";
@@ -117,7 +117,7 @@ p {
   padding-inline: var(--gouttiere);
 }
 
-/* Navigation : le seul Ã©lÃ©ment en verre, au-dessus du ciel */
+/* Navigation : le seul élément en verre, au-dessus du ciel */
 .barre {
   position: fixed;
   top: 0.9rem;
@@ -168,7 +168,7 @@ p {
   color: var(--vide);
 }
 
-/* PrÃ©sentation */
+/* Présentation */
 .hero {
   position: relative;
   min-height: 100svh;
@@ -188,8 +188,8 @@ h1 {
   line-height: 0.9;
 }
 
-/* Le nom est visible dÃ¨s la premiÃ¨re image : les lettres se posent seulement
-   de quelques pixels, sans jamais Ãªtre masquÃ©es (bon pour le LCP). */
+/* Le nom est visible dès la première image : les lettres se posent seulement
+   de quelques pixels, sans jamais être masquées (bon pour le LCP). */
 .mot {
   display: block;
   padding: 0 0.06em 0.08em 0;
@@ -249,7 +249,7 @@ h1 {
   pointer-events: none;
 }
 
-/* Sur Ã©cran Ã©troit, le trou est centrÃ© pour que sa lueur reste entiÃ¨re */
+/* Sur écran étroit, le trou est centré pour que sa lueur reste entière */
 @media (max-width: 48rem) {
   .trou {
     left: 0;
@@ -317,7 +317,7 @@ h1 {
   background: #000;
 }
 
-/* Au dÃ©filement, le trou noir s'Ã©loigne et s'efface */
+/* Au défilement, le trou noir s'éloigne et s'efface */
 @supports (animation-timeline: scroll()) {
   .trou {
     animation: eloigne linear both;
@@ -333,7 +333,7 @@ h1 {
   }
 }
 
-/* Contacts en icÃ´nes */
+/* Contacts en icônes */
 .reseaux {
   list-style: none;
   margin: 0;
@@ -396,7 +396,7 @@ h1 {
   color: var(--secondaire);
 }
 
-/* Rangs : une cote Ã  gauche, le dÃ©tail Ã  droite */
+/* Rangs : une cote à gauche, le détail à droite */
 .rangs {
   list-style: none;
   margin: 0;
@@ -440,6 +440,10 @@ h3 {
   line-height: 1.1;
 }
 
+.rang h3 + p {
+  margin-top: 0.6rem;
+}
+
 .lieu {
   margin: 0.35rem 0 0.6rem;
   font-family: var(--serif);
@@ -461,6 +465,25 @@ h3 {
 
 .techs li + li {
   border-top: 1px solid var(--trait);
+}
+
+/* Sur grand �cran, les technologies se r�partissent sur deux colonnes */
+@media (min-width: 64rem) {
+  .techs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+
+  .techs li,
+  .techs li + li {
+    border-top: 1px solid var(--trait);
+  }
+
+  .tech p {
+    padding-right: 1rem;
+  }
 }
 
 .tech summary {
@@ -557,7 +580,7 @@ h3 {
   }
 }
 
-/* Apparition au dÃ©filement, sans JavaScript (si le navigateur sait faire) */
+/* Apparition au défilement, sans JavaScript (si le navigateur sait faire) */
 @supports (animation-timeline: view()) {
   .bloc h2,
   .rang {
@@ -578,7 +601,7 @@ h3 {
   }
 }
 
-/* Pied de page : la tÃ©lÃ©mÃ©trie de la page */
+/* Pied de page : la télémétrie de la page */
 .pied {
   padding: clamp(4rem, 9vw, 7rem) 0 clamp(3rem, 6vw, 4.5rem);
   border-top: 1px solid var(--trait);
@@ -624,7 +647,7 @@ h3 {
   font-size: 0.9375rem;
 }
 
-/* Animations coupÃ©es si le systÃ¨me le demande */
+/* Animations coupées si le système le demande */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

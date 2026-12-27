@@ -109,7 +109,7 @@ export default function Home() {
           </ol>
         </Section>
 
-        <Section id="projets" title="Projets">
+        <Section id="projets" title="Projets personnels">
           <ul className="rangs">
             {projets.map((p) => (
               <li className="rang" key={p.name}>
@@ -123,7 +123,7 @@ export default function Home() {
           </ul>
         </Section>
 
-        <Section id="competences" title="Technologies">
+        <Section id="competences" title="Technologies et méthodes">
           <p className="intro">
             Chaque bouton ouvre ou ferme la description de la technologie.
           </p>

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   icons: { icon: icone },
   title: "Mathéo Maroille, CV",
   description:
-    "CV en ligne d'un étudiant en BUT Informatique, site statique léger.",
+    "CV en ligne de Mathéo Maroille, étudiant en BUT Informatique à l'IUT de Lens : expériences, projets et technologies.",
 };
 
 export const viewport: Viewport = {
